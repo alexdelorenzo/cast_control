@@ -284,7 +284,7 @@ class IconsMixin(Wrapper, CliIntegration):
       first: MediaImage
 
       first, *_ = images
-      url, *_ = first
+      url = first.url
       self._set_cached_icon(url)
 
       return url

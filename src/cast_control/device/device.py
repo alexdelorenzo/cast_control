@@ -32,8 +32,9 @@ def get_device_via_host(
 
 
 def get_devices(retry_wait: Seconds | float | None = DEFAULT_RETRY_WAIT) -> list[Device]:
-  devices, service_browser = get_chromecasts(retry_wait=float(retry_wait))
-  service_browser.stop_discovery()
+  # The browser's zeroconf instance resolves the device's mDNS service on every
+  # (re)connection, so discovery must outlive the returned devices.
+  devices, _service_browser = get_chromecasts(retry_wait=float(retry_wait))
 
   return devices
 
@@ -43,12 +44,11 @@ def get_listed_devices(
   uuid: UUID | str | None = None,
   retry_wait: Seconds | float | None = DEFAULT_RETRY_WAIT,
 ) -> list[Device]:
-  devices, service_browser = get_listed_chromecasts(
+  devices, _service_browser = get_listed_chromecasts(
     friendly_names=[name],
     uuids=[uuid],
     retry_wait=float(retry_wait),
   )
-  service_browser.stop_discovery()
 
   return devices
 
